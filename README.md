@@ -22,6 +22,12 @@ A modern restatement of mathematical finance foundations through the lens of Non
 - [Read the Markdown](NNS_MFE.md)
 - [Download the PDF](NNS_MFE.pdf)
 
+### Black-Scholes in Partial Moments
+
+Demonstrates how the two Black–Scholes exercise probabilities, expressed under different measures, can be recovered using degree-zero and degree-one partial moments under a single risk-neutral measure. The Python example (`ovvo-nns`) reproduces call and put prices, put-call parity, and Black–Scholes delta across multiple parameter settings and a strike ladder. The partial-moment pricing identities require no symmetry, lognormality, or constant-volatility assumptions.
+
+- [Read the Markdown](Black_Scholes_Partial_Moments.md)
+
 ### Distributional Equivalence in GBM
 
 Derives the Radon–Nikodym density that maps the physical measure to its risk-neutral counterpart when asset prices follow geometric Brownian motion. The note documents how drift adjustments, discounting, and martingale consistency emerge in closed form, providing a concise reference that complements the P and Q rescaling discussion.
