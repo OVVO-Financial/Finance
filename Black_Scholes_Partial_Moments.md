@@ -1,6 +1,13 @@
 # Black-Scholes in Partial Moments
 
-In Black-Scholes, $N(d_1)$ and $N(d_2)$ are probabilities of the same event under two different measures. Partial moments express both using the original risk-neutral distribution, with the degree-0 terms canceling to leave discounted degree-1 upper and lower partial moments for calls and puts. No symmetry, lognormality or constant volatility is required for these pricing identities; the lognormal distribution below is used solely to replicate Black-Scholes.
+Traditionally, the Black-Scholes formula relies on a dual-measure framework. While $N(d_2)$ represents the probability that an option expires in-the-money under the standard risk-neutral measure $\mathbb{Q}$ (using cash as the numeraire), $N(d_1)$ represents that exact same probability under the "share measure" (using the underlying asset as the numeraire).
+
+The partial moments approach eliminates this measure change, grounding the entire framework in a single risk-neutral distribution of terminal prices ($S_T$):
+* $N(d_2)$ emerges naturally as the degree-0 upper partial moment; the raw risk-neutral probability that $S_T > K$.
+* $N(d_1)$ is reconstructed without changing the numeraire, using a combination of the degree-1 and degree-0 moments to capture the asset's conditional expectation. When you combine these components to price an option, the degree-0 terms neatly cancel out. This reduces the final call and put prices to simply the discounted degree-1 upper and lower partial moments ($UPM_1$ and $LPM_1$).
+
+The primary advantage of this single-measure formulation is its universality. Because it relies purely on the mathematical definition of partial moments rather than a specific stochastic process, no symmetry, lognormality, or constant volatility is required for these pricing identities to hold. They apply to any arbitrary terminal distribution. (The lognormal distribution generated in the Python example below is used solely to replicate and benchmark against standard Black-Scholes).
+
 
 ## Installation
 
