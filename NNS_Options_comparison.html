@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
 <title>NNS Options Pricing Comparison</title>
 
@@ -2774,12 +2774,12 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">NNS Options Pricing Comparison</h1>
-<h4 class="date">November 27, 2026</h4>
+<h4 class="date">November 30, 2026</h4>
 
 </div>
 
 
-<p>Comparing ITM &amp; OTM option prices from <code>NNS.options</code> with market prices from CBOE’s free public delayed-quotes endpoint (~15 minutes behind the market, see below for addendum). Quotes, volume, open interest, last trade times, and the delayed underlying price all arrive in a single payload per symbol, so the entire chain is time-aligned by construction. <code>NNS.options</code> is evaluated as of the quote session and priced off that same delayed underlying, keeping the model’s S and the market quotes on the same clock.</p>
+<p>Comparing ITM &amp; OTM option prices from <code>NNS.options</code> with market prices from Yahoo Finance’s delayed option quotes (~15 minutes behind the market, retrieved with <code>quantmod</code>; see below for addendum). Each symbol’s chain carries quotes, volume, open interest and last trade times, and the underlying price is the midpoint of the stock’s delayed bid and ask on Yahoo (its last trade if there is no quote), read right after the chain. <code>NNS.options</code> is evaluated as of the quote session and priced off that same delayed underlying, keeping the model’s S and the market quotes on the same clock.</p>
 <p><code>NNS.options</code> is proprietary, but you can download its <code>Model Results</code> output for the following symbols via: <a href="https://ovvo.shinyapps.io/options_intro" class="uri">https://ovvo.shinyapps.io/options_intro</a>, or subscribe to access the entire set of market securities.</p>
 <p>The full comparison code is presented once below and applied to each symbol. When no strikes satisfy the conditions for a given table (e.g. no traded OTM puts in the snapshot session), that table reports it and the rest of the document still renders.</p>
 <p>The conditions used for including a strike price were:</p>
@@ -2844,9 +2844,9 @@ model_comp &lt;- function(security, prices, type, model_row,
 # comparison tables. Any failure returns NULL pieces the display code
 # reports individually.
 compare_security &lt;- function(security, exp_date) {
-  ds &lt;- tryCatch(getOptionChain.cboe(security, exp_date),
+  ds &lt;- tryCatch(getOptionChain.yf(security, exp_date),
                  error = function(e) {
-                   message(&quot;CBOE chain download failed for &quot;, security, &quot;: &quot;,
+                   message(&quot;Yahoo chain download failed for &quot;, security, &quot;: &quot;,
                            conditionMessage(e))
                    NULL
                  })
@@ -2897,116 +2897,731 @@ res &lt;- compare_security(security, exp_date)
 
 # Session the delayed quotes were taken from
 res$snapshot_date</code></pre>
-<pre><code>## NULL</code></pre>
+<pre><code>## [1] &quot;2026-11-30&quot;</code></pre>
 <div id="itm-calls" class="section level3">
 <h3>ITM Calls</h3>
 <pre class="r"><code>show_comp(res$itm_calls, &quot;ITM Call&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 732.2&quot;
+## [1] &quot;ITM Call MAPE: 0.0224862484305959&quot;</code></pre>
+<pre><code>##            SPY Market Prices NNS Model
+## 150 strike           581.035  582.1728
+## 200 strike           531.055  532.2938
+## 210 strike           521.195  522.3180
+## 220 strike           520.975  512.3422
+## 230 strike           501.210  502.3664
+## 240 strike           525.340  492.3906
+## 245 strike           426.850  487.4027
+## 250 strike           481.185  482.4148
+## 255 strike           476.220  477.4269
+## 260 strike           471.235  472.4390
+## 265 strike           466.245  467.4511
+## 270 strike           461.275  462.4633
+## 275 strike           456.250  457.4754
+## 280 strike           451.285  452.4875
+## 285 strike           446.325  447.4996
+## 290 strike           441.340  442.5117
+## 295 strike           436.220  437.5238
+## 300 strike           431.320  432.5359
+## 305 strike           426.315  427.5480
+## 310 strike           421.305  422.5601
+## 315 strike           416.335  417.5722
+## 320 strike           411.310  412.5843
+## 325 strike           406.355  407.5964
+## 330 strike           401.320  402.6085
+## 335 strike           396.385  397.6206
+## 340 strike           391.375  392.6327
+## 345 strike           386.435  387.6448
+## 350 strike           381.415  382.6569
+## 355 strike           376.435  377.6690
+## 360 strike           371.445  372.6811
+## 365 strike           366.375  367.6932
+## 370 strike           361.515  362.7053
+## 375 strike           356.455  357.7174
+## 380 strike           351.475  352.7295
+## 385 strike           346.440  347.7416
+## 390 strike           341.545  342.7537
+## 395 strike           336.500  337.7658
+## 400 strike           331.380  332.7779
+## 405 strike           326.575  327.7900
+## 410 strike           321.510  322.8021
+## 415 strike           316.650  317.8142
+## 420 strike           311.640  312.8264
+## 425 strike           306.585  307.8385
+## 430 strike           301.635  302.8506
+## 435 strike           296.490  297.8627
+## 440 strike           291.665  292.8748
+## 445 strike           286.585  287.8869
+## 450 strike           281.525  282.8990
+## 455 strike           276.605  277.9111
+## 460 strike           271.670  272.9232
+## 465 strike           266.635  267.9353
+## 470 strike           261.520  262.9474
+## 475 strike           256.745  257.9595
+## 480 strike           251.760  252.9716
+## 485 strike           246.770  247.9837
+## 490 strike           241.830  242.9958
+## 495 strike           236.805  238.0079
+## 500 strike           231.730  233.0200
+## 505 strike           226.835  228.0321
+## 510 strike           221.820  223.0442
+## 515 strike           216.875  218.0563
+## 520 strike           211.770  213.0684
+## 525 strike           206.960  208.0805
+## 530 strike           201.845  203.0926
+## 535 strike           196.905  198.1047
+## 540 strike           191.975  193.1168
+## 545 strike           186.950  188.1289
+## 550 strike           182.025  183.1410
+## 555 strike           176.985  178.1532
+## 560 strike           172.065  173.1653
+## 565 strike           167.120  168.1775
+## 570 strike           162.125  163.1898
+## 575 strike           157.155  158.2021
+## 580 strike           152.140  153.2145
+## 585 strike           147.245  148.2270
+## 590 strike           142.255  143.2395
+## 595 strike           137.290  138.2522
+## 600 strike           132.210  133.2651
+## 605 strike           127.435  128.2783
+## 610 strike           122.515  123.2917
+## 615 strike           117.305  118.3056
+## 620 strike           112.595  113.3201
+## 625 strike           107.600  108.3355
+## 630 strike           102.645  103.3519
+## 635 strike            97.730   98.3698
+## 640 strike            92.795   93.3895
+## 645 strike            88.115   88.4117
+## 650 strike            83.115   83.4374
+## 655 strike            78.340   78.4677
+## 660 strike            73.595   73.5042
+## 665 strike            68.590   68.5493
+## 670 strike            64.560   63.6067
+## 675 strike            59.925   58.6828
+## 680 strike            54.480   53.7868
+## 685 strike            50.625   48.9326
+## 690 strike            45.270   44.1409
+## 695 strike            40.730   39.4403
+## 696 strike            40.805   38.5143
+## 697 strike            39.215   37.5938
+## 698 strike            39.085   36.6792
+## 699 strike            38.245   35.7708
+## 700 strike            36.380   34.8692
+## 701 strike            35.695   33.9746
+## 702 strike            35.545   33.0875
+## 703 strike            34.505   32.2083
+## 704 strike            33.085   31.3376
+## 705 strike            32.230   30.4757
+## 706 strike            31.490   29.6232
+## 707 strike            31.365   28.7806
+## 708 strike            29.760   27.9484
+## 709 strike            28.965   27.1270
+## 710 strike            28.135   26.3169
+## 711 strike            27.350   25.5186
+## 712 strike            26.565   24.7326
+## 713 strike            25.835   23.9593
+## 714 strike            25.000   23.1992
+## 715 strike            24.160   22.4527
+## 716 strike            23.460   21.7202
+## 717 strike            22.630   21.0020
+## 718 strike            21.870   20.2984
+## 719 strike            21.305   19.6098
+## 720 strike            20.555   18.9367
+## 721 strike            19.745   18.2795
+## 722 strike            19.020   17.6391
+## 723 strike            18.250   17.0162
+## 724 strike            17.640   16.4118
+## 725 strike            17.040   15.8262
+## 726 strike            16.270   15.2594
+## 727 strike            15.580   14.7108
+## 728 strike            14.930   14.1790
+## 729 strike            14.280   13.6631
+## 730 strike            13.690   13.1642
+## 731 strike            13.050   12.6822
+## 732 strike            12.440   12.2156</code></pre>
 </div>
 <div id="otm-calls" class="section level3">
 <h3>OTM Calls</h3>
 <pre class="r"><code>show_comp(res$otm_calls, &quot;OTM Call&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 1.315607099405&quot;</code></pre>
+<pre><code>##            SPY Market Prices NNS Model
+## 733 strike            11.940   11.4867
+## 734 strike            11.355   11.0117
+## 735 strike            10.775   10.5553
+## 736 strike            10.155   10.1112
+## 737 strike             9.635    9.6782
+## 738 strike             9.105    9.2529
+## 739 strike             8.640    8.8343
+## 740 strike             8.140    8.4233
+## 741 strike             7.725    8.0208
+## 742 strike             7.225    7.6272
+## 743 strike             6.755    7.2435
+## 744 strike             6.350    6.8707
+## 745 strike             5.960    6.5101
+## 746 strike             5.565    6.1627
+## 747 strike             5.165    5.8292
+## 748 strike             4.820    5.5101
+## 749 strike             4.485    5.2052
+## 750 strike             4.155    4.9143
+## 751 strike             3.840    4.6370
+## 752 strike             3.540    4.3728
+## 753 strike             3.280    4.1212
+## 754 strike             3.025    3.8817
+## 755 strike             2.770    3.6539
+## 756 strike             2.540    3.4373
+## 757 strike             2.325    3.2314
+## 758 strike             2.115    3.0359
+## 759 strike             1.930    2.8504
+## 760 strike             1.750    2.6747
+## 761 strike             1.595    2.5082
+## 762 strike             1.460    2.3508
+## 763 strike             1.320    2.2021
+## 764 strike             1.200    2.0619
+## 765 strike             1.090    1.9298
+## 766 strike             0.985    1.8055
+## 767 strike             0.875    1.6888
+## 768 strike             0.795    1.5794
+## 769 strike             0.720    1.4768
+## 770 strike             0.650    1.3810
+## 771 strike             0.585    1.2914
+## 772 strike             0.530    1.2078
+## 773 strike             0.475    1.1298
+## 774 strike             0.435    1.0572
+## 775 strike             0.395    0.9897
+## 776 strike             0.355    0.9268
+## 777 strike             0.325    0.8684
+## 778 strike             0.300    0.8141
+## 779 strike             0.265    0.7636
+## 780 strike             0.255    0.7167
+## 781 strike             0.225    0.6731
+## 782 strike             0.210    0.6326
+## 783 strike             0.190    0.5949
+## 784 strike             0.175    0.5599
+## 785 strike             0.165    0.5273
+## 786 strike             0.155    0.4970
+## 787 strike             0.140    0.4688
+## 788 strike             0.135    0.4426
+## 789 strike             0.125    0.4182
+## 790 strike             0.115    0.3954
+## 791 strike             0.115    0.3742
+## 792 strike             0.100    0.3544
+## 793 strike             0.095    0.3359
+## 794 strike             0.085    0.3187
+## 795 strike             0.085    0.3026
+## 796 strike             0.080    0.2875
+## 797 strike             0.075    0.2735
+## 798 strike             0.075    0.2603
+## 799 strike             0.065    0.2479
+## 800 strike             0.065    0.2363
+## 801 strike             0.065    0.2253
+## 802 strike             0.065    0.2151
+## 803 strike             0.055    0.2054
+## 804 strike             0.055    0.1963
+## 805 strike             0.055    0.1877
+## 806 strike             0.055    0.1796
+## 807 strike             0.045    0.1719
+## 808 strike             0.045    0.1647
+## 809 strike             0.045    0.1578
+## 810 strike             0.045    0.1513
+## 811 strike             0.045    0.1451
+## 812 strike             0.045    0.1392
+## 813 strike             0.045    0.1336
+## 814 strike             0.045    0.1283
+## 815 strike             0.035    0.1232
+## 816 strike             0.035    0.1184
+## 817 strike             0.035    0.1138
+## 818 strike             0.035    0.1094
+## 819 strike             0.035    0.1052
+## 820 strike             0.035    0.1011
+## 821 strike             0.035    0.0973
+## 822 strike             0.035    0.0936
+## 823 strike             0.035    0.0901
+## 824 strike             0.035    0.0868
+## 825 strike             0.035    0.0836
+## 830 strike             0.025    0.0693
+## 835 strike             0.025    0.0577
+## 840 strike             0.025    0.0481
+## 845 strike             0.025    0.0401
+## 850 strike             0.025    0.0336
+## 855 strike             0.015    0.0281
+## 860 strike             0.015    0.0236
+## 865 strike             0.015    0.0200
+## 870 strike             0.015    0.0169
+## 875 strike             0.015    0.0143
+## 880 strike             0.015    0.0122
+## 885 strike             0.015    0.0104</code></pre>
 </div>
 <div id="itm-puts" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 732.2&quot;
+## [1] &quot;ITM Put MAPE: 0.0913278390676866&quot;</code></pre>
+<pre><code>##            SPY Market Prices NNS Model
+## 733 strike            14.245   10.8101
+## 734 strike            14.530   11.3531
+## 735 strike            15.160   11.9087
+## 736 strike            15.430   12.4759
+## 737 strike            16.015   13.0488
+## 738 strike            16.405   13.6269
+## 739 strike            17.035   14.2120
+## 740 strike            17.450   14.8057
+## 741 strike            18.835   15.4086
+## 742 strike            18.675   16.0212
+## 743 strike            19.135   16.6440
+## 744 strike            19.840   17.2775
+## 745 strike            20.345   17.9225
+## 746 strike            20.310   18.5795
+## 747 strike            20.915   19.2491
+## 748 strike            22.490   19.9316
+## 749 strike            22.980   20.6273
+## 750 strike            24.455   21.3361
+## 751 strike            25.225   22.0581
+## 752 strike            26.025   22.7928
+## 753 strike            26.630   23.5403
+## 754 strike            27.445   24.3001
+## 755 strike            28.215   25.0720
+## 756 strike            28.230   25.8558
+## 757 strike            29.145   26.6511
+## 758 strike            30.205   27.4577
+## 759 strike            30.665   28.2751
+## 760 strike            31.690   29.1030
+## 761 strike            32.365   29.9410
+## 762 strike            33.205   30.7887
+## 763 strike            33.930   31.6455
+## 764 strike            35.045   32.5111
+## 765 strike            35.940   33.3849
+## 766 strike            36.680   34.2665
+## 767 strike            37.685   35.1554
+## 768 strike            38.575   36.0513
+## 769 strike            39.555   36.9536
+## 770 strike            40.455   37.8619
+## 771 strike            41.470   38.7760
+## 772 strike            42.385   39.6953
+## 773 strike            43.285   40.6197
+## 774 strike            44.330   41.5486
+## 775 strike            45.280   42.4819
+## 776 strike            46.235   43.4192
+## 777 strike            47.145   44.3603
+## 778 strike            48.150   45.3048
+## 779 strike            49.115   46.2526
+## 780 strike            50.140   47.2034
+## 781 strike            51.150   48.1570
+## 782 strike            52.010   49.1132
+## 783 strike            53.000   50.0718
+## 784 strike            54.025   51.0327
+## 785 strike            54.975   51.9956
+## 786 strike            56.005   52.9605
+## 787 strike            57.000   53.9273
+## 790 strike            59.965   56.8372
+## 792 strike            61.885   58.7844
+## 795 strike            64.850   61.7142
+## 798 strike            67.860   64.6533
+## 800 strike            69.860   66.6172
+## 802 strike            71.970   68.5840
+## 810 strike            79.800   76.4756
+## 820 strike            89.745   86.3768
+## 850 strike           119.750  116.1950</code></pre>
 </div>
 <div id="otm-puts" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.658009508958164&quot;</code></pre>
+<pre><code>##            SPY Market Prices NNS Model
+## 590 strike             0.445    0.0108
+## 595 strike             0.485    0.0134
+## 600 strike             0.535    0.0165
+## 605 strike             0.565    0.0203
+## 610 strike             0.615    0.0250
+## 615 strike             0.675    0.0307
+## 620 strike             0.730    0.0376
+## 625 strike             0.790    0.0457
+## 630 strike             0.865    0.0555
+## 635 strike             0.955    0.0671
+## 640 strike             1.065    0.0810
+## 645 strike             1.165    0.0976
+## 650 strike             1.310    0.1177
+## 655 strike             1.510    0.1423
+## 660 strike             1.670    0.1732
+## 665 strike             1.910    0.2133
+## 670 strike             2.180    0.2668
+## 675 strike             2.500    0.3400
+## 680 strike             2.880    0.4424
+## 685 strike             3.310    0.5877
+## 690 strike             3.800    0.7959
+## 695 strike             4.425    1.0957
+## 696 strike             4.570    1.1698
+## 697 strike             4.700    1.2494
+## 698 strike             4.810    1.3348
+## 699 strike             4.995    1.4264
+## 700 strike             5.145    1.5245
+## 701 strike             5.265    1.6296
+## 702 strike             5.480    1.7419
+## 703 strike             5.550    1.8618
+## 704 strike             5.755    1.9897
+## 705 strike             5.980    2.1259
+## 706 strike             6.170    2.2708
+## 707 strike             6.360    2.4247
+## 708 strike             6.560    2.5880
+## 709 strike             6.765    2.7608
+## 710 strike             6.940    2.9436
+## 711 strike             7.145    3.1368
+## 712 strike             7.330    3.3405
+## 713 strike             7.590    3.5553
+## 714 strike             7.850    3.7815
+## 715 strike             8.135    4.0196
+## 716 strike             8.375    4.2702
+## 717 strike             8.600    4.5335
+## 718 strike             8.875    4.8102
+## 719 strike             9.155    5.1007
+## 720 strike             9.480    5.4055
+## 721 strike             9.705    5.7250
+## 722 strike            10.060    6.0596
+## 723 strike            10.390    6.4096
+## 724 strike            10.680    6.7754
+## 725 strike            10.975    7.1573
+## 726 strike            11.405    7.5560
+## 727 strike            11.745    7.9726
+## 728 strike            12.165    8.4088
+## 729 strike            12.510    8.8661
+## 730 strike            12.915    9.3449
+## 731 strike            13.300    9.8455
+## 732 strike            13.720   10.3650</code></pre>
 </div>
 </div>
 <div id="aapl" class="section level2">
 <h2>AAPL</h2>
 <pre class="r"><code>security = &quot;AAPL&quot;</code></pre>
-<pre><code>## CBOE chain download failed for AAPL: CBOE delayed quotes request for AAPL failed [HTTP 403]</code></pre>
 <div id="itm-calls-1" class="section level3">
 <h3>ITM Calls</h3>
 <pre class="r"><code>show_comp(res$itm_calls, &quot;ITM Call&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 356&quot;
+## [1] &quot;ITM Call MAPE: 0.0593164411120121&quot;</code></pre>
+<pre><code>##              AAPL Market Prices NNS Model
+## 5 strike                347.850  350.9563
+## 25 strike               327.875  331.0047
+## 30 strike               322.750  326.0168
+## 35 strike               317.675  321.0289
+## 40 strike               312.700  316.0410
+## 45 strike               307.750  311.0531
+## 50 strike               302.975  306.0652
+## 70 strike               283.000  286.1136
+## 85 strike               268.025  271.1500
+## 90 strike               262.875  266.1621
+## 95 strike               258.025  261.1742
+## 100 strike              253.000  256.1863
+## 105 strike              253.500  251.1984
+## 110 strike              242.925  246.2105
+## 115 strike              237.750  241.2226
+## 120 strike              233.050  236.2347
+## 125 strike              228.025  231.2468
+## 130 strike              223.150  226.2589
+## 135 strike              218.175  221.2710
+## 140 strike              213.175  216.2831
+## 145 strike              207.975  211.2952
+## 150 strike              203.075  206.3073
+## 155 strike              198.175  201.3194
+## 160 strike              193.225  196.3315
+## 165 strike              188.050  191.3436
+## 170 strike              183.150  186.3557
+## 175 strike              178.250  181.3678
+## 180 strike              173.250  176.3799
+## 185 strike              168.250  171.3920
+## 190 strike              163.175  166.4041
+## 195 strike              158.050  161.4162
+## 200 strike              153.400  156.4283
+## 205 strike              148.325  151.4404
+## 210 strike              143.400  146.4525
+## 215 strike              138.375  141.4646
+## 220 strike              133.025  136.4767
+## 225 strike              128.325  131.4888
+## 230 strike              123.650  126.5010
+## 235 strike              118.400  121.5131
+## 240 strike              113.650  116.5253
+## 245 strike              108.325  111.5376
+## 250 strike              103.400  106.5500
+## 255 strike               98.475  101.5626
+## 260 strike               93.550   96.5754
+## 265 strike               88.125   91.5886
+## 270 strike               83.550   86.6022
+## 275 strike               78.525   81.6166
+## 280 strike               73.550   76.6326
+## 285 strike               68.750   71.6507
+## 290 strike               64.050   66.6723
+## 295 strike               58.650   61.6991
+## 300 strike               53.300   56.7335
+## 305 strike               48.825   51.7798
+## 310 strike               43.900   46.8460
+## 315 strike               39.100   41.9468
+## 320 strike               34.300   37.1071
+## 325 strike               29.775   32.3656
+## 330 strike               25.050   27.7740
+## 332.5 strike             23.100   25.5536
+## 335 strike               20.500   23.3945
+## 337.5 strike             18.625   21.3052
+## 340 strike               16.475   19.2944
+## 342.5 strike             14.600   17.3721
+## 345 strike               12.650   15.5492
+## 347.5 strike             10.975   13.8394
+## 350 strike                9.250   12.2633
+## 352.5 strike              7.800   10.8349
+## 355 strike                6.475    9.5536</code></pre>
 </div>
 <div id="otm-calls-1" class="section level3">
 <h3>OTM Calls</h3>
 <pre class="r"><code>show_comp(res$otm_calls, &quot;OTM Call&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 5.41296453651213&quot;</code></pre>
+<pre><code>##              AAPL Market Prices NNS Model
+## 357.5 strike              5.275    8.4231
+## 360 strike                4.175    7.4245
+## 362.5 strike              3.250    6.4870
+## 365 strike                2.470    5.6204
+## 367.5 strike              1.850    4.8329
+## 370 strike                1.360    4.1293
+## 375 strike                0.710    2.9638
+## 380 strike                0.350    2.0825
+## 385 strike                0.175    1.4472
+## 390 strike                0.095    1.0082
+## 395 strike                0.070    0.7123
+## 400 strike                0.040    0.5147
+## 405 strike                0.020    0.3824
+## 410 strike                0.055    0.2924</code></pre>
 </div>
 <div id="itm-puts-1" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 356&quot;
+## [1] &quot;ITM Put MAPE: 0.0598755175500779&quot;</code></pre>
+<pre><code>##              AAPL Market Prices NNS Model
+## 357.5 strike              9.525    9.0876
+## 360 strike               11.000   10.5416
+## 362.5 strike             12.575   12.0830
+## 365 strike               14.225   13.7037
+## 367.5 strike             16.225   15.4144
+## 370 strike               18.225   17.2209
+## 375 strike               22.725   21.0949
+## 380 strike               27.275   25.2434
+## 385 strike               32.200   29.6114
+## 390 strike               37.150   34.1557
+## 395 strike               42.350   38.8349</code></pre>
 </div>
 <div id="otm-puts-1" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.428593722848466&quot;</code></pre>
+<pre><code>##              AAPL Market Prices NNS Model
+## 265 strike                0.100    0.0130
+## 270 strike                0.100    0.0180
+## 275 strike                0.115    0.0249
+## 280 strike                0.145    0.0344
+## 285 strike                0.165    0.0470
+## 290 strike                0.205    0.0637
+## 295 strike                0.240    0.0860
+## 300 strike                0.320    0.1170
+## 305 strike                0.375    0.1617
+## 310 strike                0.515    0.2286
+## 315 strike                0.665    0.3322
+## 320 strike                0.900    0.4951
+## 322.5 strike              1.030    0.6086
+## 325 strike                1.225    0.7499
+## 327.5 strike              1.420    0.9248
+## 330 strike                1.660    1.1396
+## 332.5 strike              1.960    1.4014
+## 335 strike                2.345    1.7180
+## 337.5 strike              2.705    2.0992
+## 340 strike                3.175    2.5567
+## 342.5 strike              3.775    3.1032
+## 345 strike                4.400    3.7520
+## 347.5 strike              5.175    4.5185
+## 350 strike                6.075    5.4202
+## 352.5 strike              7.125    6.4648
+## 355 strike                8.225    7.6601</code></pre>
 </div>
 </div>
 <div id="xom" class="section level2">
 <h2>XOM</h2>
 <pre class="r"><code>security = &quot;XOM&quot;</code></pre>
-<pre><code>## CBOE chain download failed for XOM: CBOE delayed quotes request for XOM failed [HTTP 403]</code></pre>
 <div id="itm-calls-2" class="section level3">
 <h3>ITM Calls</h3>
-<pre><code>## No ITM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 162.63&quot;
+## [1] &quot;ITM Call MAPE: 0.0311555473102085&quot;</code></pre>
+<pre><code>##              XOM Market Prices NNS Model
+## 70 strike               76.575   92.5784
+## 75 strike               90.900   87.5905
+## 80 strike               83.425   82.6026
+## 100 strike              63.500   62.6510
+## 105 strike              58.500   57.6631
+## 115 strike              48.600   47.6874
+## 120 strike              43.650   42.7002
+## 125 strike              38.600   37.7143
+## 130 strike              33.700   32.7315
+## 135 strike              28.075   27.7564
+## 140 strike              23.100   22.8042
+## 145 strike              18.350   17.9349
+## 149 strike              14.600   14.2089
+## 150 strike              13.750   13.3190
+## 152.5 strike            11.725   11.1963
+## 155 strike               9.450    9.2541
+## 157.5 strike             7.575    7.5284
+## 160 strike               5.925    5.9915
+## 162.5 strike             4.450    4.5777</code></pre>
 </div>
 <div id="otm-calls-2" class="section level3">
 <h3>OTM Calls</h3>
-<pre><code>## No OTM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 0.538836015268799&quot;</code></pre>
+<pre><code>##              XOM Market Prices NNS Model
+## 165 strike               3.150    3.3098
+## 167.5 strike             2.130    2.3292
+## 170 strike               1.400    1.5992
+## 172.5 strike             0.895    1.0730
+## 175 strike               0.530    0.7170
+## 177.5 strike             0.320    0.4838
+## 180 strike               0.195    0.3309
+## 185 strike               0.075    0.1639
+## 190 strike               0.035    0.0916</code></pre>
 </div>
 <div id="itm-puts-2" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 162.63&quot;
+## [1] &quot;ITM Put MAPE: 0.0315466825317668&quot;</code></pre>
+<pre><code>##              XOM Market Prices NNS Model
+## 165 strike               5.100    5.5170
+## 167.5 strike             6.675    7.0098
+## 170 strike               8.475    8.7689
+## 175 strike              12.450   12.8955
+## 180 strike              17.175   17.4847
+## 185 strike              22.075   22.2964
+## 190 strike              27.825   27.2140
+## 200 strike              37.800   37.1433
+## 210 strike              47.775   47.0993</code></pre>
 </div>
 <div id="otm-puts-2" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.316756698454664&quot;</code></pre>
+<pre><code>##              XOM Market Prices NNS Model
+## 130 strike               0.030    0.0125
+## 135 strike               0.095    0.0270
+## 140 strike               0.180    0.0629
+## 145 strike               0.340    0.1792
+## 148 strike               0.530    0.3505
+## 149 strike               0.635    0.4369
+## 150 strike               0.730    0.5424
+## 152.5 strike             1.055    0.9091
+## 155 strike               1.490    1.4632
+## 157.5 strike             2.095    2.2406
+## 160 strike               2.885    3.2056
+## 162.5 strike             3.800    4.3089</code></pre>
 </div>
 </div>
 <div id="tlt" class="section level2">
 <h2>TLT</h2>
 <pre class="r"><code>security = &quot;TLT&quot;</code></pre>
-<pre><code>## CBOE chain download failed for TLT: CBOE delayed quotes request for TLT failed [HTTP 403]</code></pre>
 <div id="itm-calls-3" class="section level3">
 <h3>ITM Calls</h3>
-<pre><code>## No ITM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 82.945&quot;
+## [1] &quot;ITM Call MAPE: 0.827251180183374&quot;</code></pre>
+<pre><code>##             TLT Market Prices NNS Model
+## 45 strike              36.025   37.8414
+## 50 strike              31.025   32.8535
+## 68 strike              13.025   14.8971
+## 70 strike              11.050   12.9019
+## 71 strike              10.050   11.9044
+## 72 strike               9.050   10.9070
+## 73 strike               8.025    9.9098
+## 74 strike               7.050    8.9130
+## 75 strike               6.050    7.9168
+## 76 strike               5.025    6.9216
+## 76.5 strike             4.550    6.4247
+## 77 strike               4.050    5.9284
+## 78 strike               3.075    4.9403
+## 78.5 strike             2.545    4.4505
+## 79 strike               2.075    3.9659
+## 79.5 strike             1.660    3.4891
+## 80 strike               1.310    3.0236
+## 80.5 strike             0.995    2.5746
+## 81 strike               0.745    2.1483
+## 81.5 strike             0.555    1.7511
+## 82 strike               0.405    1.3863
+## 82.5 strike             0.295    1.0627</code></pre>
 </div>
 <div id="otm-calls-3" class="section level3">
 <h3>OTM Calls</h3>
-<pre><code>## No OTM Call satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 1.53934792362354&quot;</code></pre>
+<pre><code>##             TLT Market Prices NNS Model
+## 83 strike               0.215    0.7726
+## 83.5 strike             0.155    0.5547
+## 84 strike               0.115    0.3935
+## 84.5 strike             0.085    0.2726
+## 85 strike               0.065    0.1825
+## 85.5 strike             0.055    0.1197
+## 86 strike               0.045    0.0784
+## 87 strike               0.035    0.0349
+## 88 strike               0.025    0.0169</code></pre>
 </div>
 <div id="itm-puts-3" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## No ITM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;Last price: 82.945&quot;
+## [1] &quot;ITM Put MAPE: 0.296595139527686&quot;</code></pre>
+<pre><code>##             TLT Market Prices NNS Model
+## 83 strike               2.600    0.8346
+## 83.5 strike             3.040    1.1087
+## 84 strike               3.525    1.4466
+## 85 strike               4.500    2.2369
+## 86 strike               5.425    3.1366
+## 87 strike               6.425    4.0922
+## 88 strike               7.425    5.0721
+## 89 strike               8.450    6.0618
+## 90 strike               9.400    7.0554
+## 91 strike              10.400    8.0506
+## 92 strike              11.425    9.0468
+## 93 strike              12.400   10.0435
+## 94 strike              13.400   11.0406
+## 95 strike              14.375   12.0378
+## 96 strike              15.375   13.0353
+## 98 strike              17.375   15.0303
+## 99 strike              18.375   16.0279
+## 100 strike             19.350   17.0255
+## 105 strike             24.375   22.0134</code></pre>
 </div>
 <div id="otm-puts-3" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## No OTM Put satisfying the conditions for this expiry.</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.803354430917567&quot;</code></pre>
+<pre><code>##             TLT Market Prices NNS Model
+## 76.5 strike             0.045    0.0100
+## 77 strike               0.065    0.0122
+## 77.5 strike             0.085    0.0153
+## 78 strike               0.125    0.0202
+## 78.5 strike             0.185    0.0283
+## 79 strike               0.275    0.0416
+## 79.5 strike             0.410    0.0633
+## 80 strike               0.580    0.0977
+## 80.5 strike             0.820    0.1502
+## 81 strike               1.085    0.2266
+## 81.5 strike             1.410    0.3311
+## 82 strike               1.790    0.4643
+## 82.5 strike             2.170    0.6327</code></pre>
 </div>
 </div>
-<div id="cboe-options-chain-retrieval-code" class="section level2">
-<h2>CBOE Options Chain Retrieval Code:</h2>
-<pre class="r"><code># CBOE option chain retrieval + supporting data loaders
+<div id="options-chain-retrieval-code-yahoo-finance" class="section level2">
+<h2>Options Chain Retrieval Code (Yahoo Finance):</h2>
+<pre class="r"><code># Yahoo Finance option chain retrieval for NNS_Options_comparison.Rmd
 #
-# Replaces the deprecated Yahoo Finance option chain scrape used in
-# NNS_Options_comparison.Rmd with CBOE&#39;s free public delayed-quotes
-# endpoint (https://cdn.cboe.com/api/global/delayed_quotes/options/&lt;SYM&gt;.json).
-# No API key required; quotes are ~15 minutes behind the market, and the
-# payload carries quotes, volume, open interest, last trade times, and the
-# delayed underlying price together - so the whole chain is time-aligned
-# by construction.
+# CBOE&#39;s free delayed-quotes feed (cboe_options.R) moved behind Cloudflare in
+# Nov 2026 and now blocks automated requests. This reads the chain from Yahoo
+# Finance through quantmod::getOptionChain(), which handles Yahoo&#39;s cookie and
+# crumb sign-in, and returns the same table getOptionChain.cboe() returned, so
+# the comparison code is unchanged. Quotes are about 15 minutes behind the
+# market. Yahoo&#39;s endpoint is unofficial and has changed before, so a failure
+# here is reported per symbol by compare_security() instead of stopping the
+# render.
 #
-# Requires packages: httr, jsonlite
+# Requires packages: quantmod
 
 # Underlying spot estimate from the chain itself via put-call parity:
 # at the strike where the call and put mids cross, S ~= K + C - P.
-# Used only as a fallback when the payload&#39;s own underlying price is missing.
+# Used only as a fallback when Yahoo&#39;s quote for the underlying is missing.
 estimate_underlying_parity &lt;- function(chain) {
   quoted &lt;- chain[!is.na(chain$bid) &amp; !is.na(chain$ask) &amp; chain$bid &gt; 0 &amp; chain$ask &gt; 0, ]
   calls &lt;- quoted[quoted$Type == &quot;calls&quot;, c(&quot;strike&quot;, &quot;bid&quot;, &quot;ask&quot;)]
@@ -3019,67 +3634,90 @@ estimate_underlying_parity &lt;- function(chain) {
   m$strike[k] + call_mid[k] - put_mid[k]
 }
 
-# Option chain for one underlying and expiration date: Type (&quot;calls&quot;/&quot;puts&quot;), 
-# strike, bid, ask, volume, openInterest, expiration, lastTradeDate, 
-# inTheMoney, plus underlying (delayed underlying price) and 
-# snapshotDate (session the quotes are from).
-# Note: index symbols need CBOE&#39;s underscore prefix (e.g. &quot;_SPX&quot;) - the
-# equity/ETF symbols used here need no adjustment.
-getOptionChain.cboe &lt;- function(symbol, exp_date) {
-  exp_date &lt;- as.Date(exp_date)
-  url &lt;- paste0(&quot;https://cdn.cboe.com/api/global/delayed_quotes/options/&quot;,
-                toupper(symbol), &quot;.json&quot;)
-  resp &lt;- httr::GET(url, httr::user_agent(&quot;Mozilla/5.0 (options research)&quot;))
-  if (httr::http_error(resp)) {
-    stop(&quot;CBOE delayed quotes request for &quot;, symbol, &quot; failed [HTTP &quot;,
-         httr::status_code(resp), &quot;]&quot;)
-  }
-  j &lt;- jsonlite::fromJSON(httr::content(resp, as = &quot;text&quot;, encoding = &quot;UTF-8&quot;))
-  opts &lt;- j$data$options
-  if (is.null(opts) || nrow(opts) == 0) stop(&quot;CBOE returned no options for &quot;, symbol)
-
-  # OSI symbol: ROOT + yymmdd + C/P + strike*1000 (last 15 characters)
-  osi &lt;- opts$option
-  tail15 &lt;- substr(osi, nchar(osi) - 14, nchar(osi))
-  chain &lt;- data.frame(
-    contractSymbol = osi,
-    Type           = ifelse(substr(tail15, 7, 7) == &quot;C&quot;, &quot;calls&quot;, &quot;puts&quot;),
-    strike         = as.numeric(substr(tail15, 8, 15)) / 1000,
-    expiration     = as.Date(substr(tail15, 1, 6), format = &quot;%y%m%d&quot;),
-    bid            = opts$bid,
-    ask            = opts$ask,
-    volume         = opts$volume,
-    last           = opts$last_trade_price,
-    openInterest   = opts$open_interest,
-    lastTradeDate  = as.Date(substr(as.character(opts$last_trade_time), 1, 10)),
-    stringsAsFactors = FALSE
+# Underlying price from Yahoo&#39;s delayed quote: the midpoint of bid and ask, so
+# a stale last trade can&#39;t misplace S. Falls back to the last trade when there
+# is no two-sided quote (e.g. outside market hours); NA if neither is usable.
+underlying_price_yahoo &lt;- function(symbol) {
+  q &lt;- tryCatch(
+    quantmod::getQuote(symbol, src = &quot;yahoo&quot;,
+                       what = quantmod::yahooQF(c(&quot;Bid&quot;, &quot;Ask&quot;, &quot;Last Trade (Price Only)&quot;))),
+    error = function(e) NULL
   )
+  first_num &lt;- function(x) {
+    x &lt;- suppressWarnings(as.numeric(x))
+    if (length(x) &gt;= 1) x[1] else NA_real_
+  }
+  bid &lt;- first_num(q$Bid)
+  ask &lt;- first_num(q$Ask)
+  last &lt;- first_num(q$Last)
+
+  if (is.finite(bid) &amp;&amp; is.finite(ask) &amp;&amp; bid &gt; 0 &amp;&amp; ask &gt;= bid) return((bid + ask) / 2)
+  if (is.finite(last) &amp;&amp; last &gt; 0) return(last)
+  NA_real_
+}
+
+# Option chain for one underlying and expiration date: Type (&quot;calls&quot;/&quot;puts&quot;),
+# strike, bid, ask, volume, last, openInterest, expiration, lastTradeDate,
+# plus underlying (the stock&#39;s bid/ask midpoint), snapshotDate (session the
+# quotes are from) and inTheMoney -- the columns getOptionChain.cboe()
+# returned. Named .yf so it is not mistaken for quantmod&#39;s own
+# getOptionChain.yahoo method, which it calls.
+getOptionChain.yf &lt;- function(symbol, exp_date) {
+  symbol &lt;- toupper(symbol)
+  exp_date &lt;- as.Date(exp_date)
+
+  # A Date Exp asks quantmod for that exact expiration; it stops with the
+  # list of available expirations if Yahoo does not list it.
+  oc &lt;- quantmod::getOptionChain(symbol, Exp = exp_date, src = &quot;yahoo&quot;)
+  if (is.null(oc)) stop(&quot;Yahoo returned no option chain for &quot;, symbol, &quot; &quot;, exp_date)
+
+  one_side &lt;- function(x, type) {
+    if (is.null(x) || NROW(x) == 0) return(NULL)
+    trade_tz &lt;- attr(x$LastTradeTime, &quot;tzone&quot;)
+    if (is.null(trade_tz) || !nzchar(trade_tz[1])) trade_tz &lt;- &quot;America/New_York&quot;
+    data.frame(
+      contractSymbol = as.character(x$ContractID),
+      Type           = type,
+      strike         = as.numeric(x$Strike),
+      expiration     = as.Date(x$Expiration, tz = &quot;UTC&quot;),
+      bid            = as.numeric(x$Bid),
+      ask            = as.numeric(x$Ask),
+      volume         = as.numeric(x$Vol),
+      last           = as.numeric(x$Last),
+      openInterest   = as.numeric(x$OI),
+      lastTradeDate  = as.Date(x$LastTradeTime, tz = trade_tz[1]),
+      stringsAsFactors = FALSE
+    )
+  }
+  chain &lt;- rbind(one_side(oc$calls, &quot;calls&quot;), one_side(oc$puts, &quot;puts&quot;))
+  if (is.null(chain) || nrow(chain) == 0) {
+    stop(&quot;Yahoo returned no &quot;, symbol, &quot; contracts for expiration &quot;, exp_date)
+  }
+
   chain$bid[is.na(chain$bid)] &lt;- 0
   chain$ask[is.na(chain$ask)] &lt;- 0
   chain$volume[is.na(chain$volume)] &lt;- 0
   chain$openInterest[is.na(chain$openInterest)] &lt;- 0
 
-  # Most recent session seen anywhere in the full chain = the quote session
+  chain &lt;- chain[!is.na(chain$expiration) &amp; chain$expiration == exp_date, , drop = FALSE]
+  if (nrow(chain) == 0) stop(&quot;No &quot;, symbol, &quot; contracts found for expiration &quot;, exp_date)
+
+  # Most recent session any contract in the chain traded = the quote session
   snap &lt;- suppressWarnings(max(chain$lastTradeDate, na.rm = TRUE))
   chain$snapshotDate &lt;- if (is.finite(snap)) snap else Sys.Date()
 
-  keep &lt;- chain$expiration == exp_date
-  if (!any(keep)) {
-    stop(&quot;No &quot;, symbol, &quot; contracts found for expiration &quot;, exp_date,
-         &quot;. Available expirations: &quot;,
-         paste(sort(unique(chain$expiration)), collapse = &quot;, &quot;))
-  }
-  chain &lt;- chain[keep, ]
-
-  S &lt;- j$data$current_price
-  if (is.null(S) || !is.finite(S) || S &lt;= 0) S &lt;- j$data$close
-  if (is.null(S) || !is.finite(S) || S &lt;= 0) S &lt;- estimate_underlying_parity(chain)
+  # Underlying price, fetched right after the chain; put-call parity from the
+  # chain itself if Yahoo has no usable quote.
+  S &lt;- underlying_price_yahoo(symbol)
+  if (!is.finite(S) || S &lt;= 0) S &lt;- estimate_underlying_parity(chain)
   chain$underlying &lt;- S
   chain$inTheMoney &lt;- ifelse(chain$Type == &quot;calls&quot;,
                              chain$strike &lt; S,
                              chain$strike &gt; S)
 
-  chain[order(chain$Type, chain$strike), ]
+  chain &lt;- chain[order(chain$Type, chain$strike), , drop = FALSE]
+  rownames(chain) &lt;- NULL
+  chain
 }</code></pre>
 </div>
 </div>
