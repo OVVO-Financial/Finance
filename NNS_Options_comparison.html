@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-12-11" />
+<meta name="date" content="2026-12-14" />
 
 <title>NNS Options Pricing Comparison</title>
 
@@ -2774,7 +2774,7 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">NNS Options Pricing Comparison</h1>
-<h4 class="date">December 11, 2026</h4>
+<h4 class="date">December 14, 2026</h4>
 
 </div>
 
@@ -2797,7 +2797,7 @@ div.tocify {
 }
 
 exp_date</code></pre>
-<pre><code>## [1] &quot;2026-12-18&quot;</code></pre>
+<pre><code>## [1] &quot;2027-01-15&quot;</code></pre>
 </div>
 <div id="comparison-code" class="section level1">
 <h1>Comparison Code</h1>
@@ -2897,340 +2897,226 @@ res &lt;- compare_security(security, exp_date)
 
 # Session the delayed quotes were taken from
 res$snapshot_date</code></pre>
-<pre><code>## [1] &quot;2026-12-11&quot;</code></pre>
+<pre><code>## [1] &quot;2026-12-14&quot;</code></pre>
 <div id="itm-calls" class="section level3">
 <h3>ITM Calls</h3>
 <pre class="r"><code>show_comp(res$itm_calls, &quot;ITM Call&quot;, show_last = TRUE)</code></pre>
-<pre><code>## [1] &quot;Last price: 708.885&quot;
-## [1] &quot;ITM Call MAPE: 0.0307087350299748&quot;</code></pre>
+<pre><code>## [1] &quot;Last price: 702.93&quot;
+## [1] &quot;ITM Call MAPE: 0.0351969074284679&quot;</code></pre>
 <pre><code>##            SPY Market Prices NNS Model
-## 150 strike           558.715  558.8734
-## 200 strike           508.835  508.9238
-## 210 strike           498.710  498.9339
-## 220 strike           520.975  488.9440
-## 230 strike           478.830  478.9541
-## 240 strike           525.340  468.9642
-## 245 strike           426.850  463.9692
-## 250 strike           458.765  458.9743
-## 255 strike           453.765  453.9793
-## 260 strike           448.650  448.9843
-## 265 strike           443.855  443.9894
-## 270 strike           438.525  438.9944
-## 275 strike           433.965  433.9995
-## 280 strike           428.940  429.0045
-## 285 strike           423.855  424.0095
-## 290 strike           418.655  419.0146
-## 295 strike           413.820  414.0196
-## 300 strike           408.700  409.0247
-## 305 strike           403.845  404.0297
-## 310 strike           398.915  399.0348
-## 315 strike           393.910  394.0398
-## 320 strike           388.910  389.0448
-## 325 strike           383.905  384.0499
-## 330 strike           378.830  379.0549
-## 335 strike           373.890  374.0600
-## 340 strike           369.035  369.0650
-## 345 strike           363.890  364.0701
-## 350 strike           358.865  359.0751
-## 355 strike           353.820  354.0801
-## 360 strike           348.825  349.0852
-## 365 strike           343.825  344.0902
-## 370 strike           338.935  339.0953
-## 375 strike           333.700  334.1003
-## 380 strike           328.910  329.1054
-## 385 strike           324.040  324.1104
-## 390 strike           318.910  319.1154
-## 395 strike           314.060  314.1205
-## 400 strike           308.840  309.1255
-## 405 strike           303.845  304.1306
-## 410 strike           298.715  299.1356
-## 415 strike           294.025  294.1407
-## 420 strike           288.950  289.1457
-## 425 strike           283.855  284.1507
-## 430 strike           279.100  279.1558
-## 435 strike           273.795  274.1608
-## 440 strike           269.105  269.1659
-## 445 strike           264.030  264.1709
-## 450 strike           258.980  259.1760
-## 455 strike           253.850  254.1810
-## 460 strike           248.925  249.1860
-## 465 strike           244.050  244.1911
-## 470 strike           239.005  239.1961
-## 475 strike           233.985  234.2012
-## 480 strike           228.900  229.2062
-## 485 strike           223.930  224.2113
-## 490 strike           219.260  219.2163
-## 495 strike           214.260  214.2213
-## 500 strike           209.295  209.2264
-## 505 strike           204.300  204.2314
-## 510 strike           199.250  199.2365
-## 515 strike           194.250  194.2415
-## 520 strike           189.315  189.2466
-## 525 strike           184.250  184.2516
-## 530 strike           179.255  179.2566
-## 535 strike           173.640  174.2617
-## 540 strike           169.035  169.2667
-## 545 strike           163.950  164.2718
-## 550 strike           158.810  159.2768
-## 555 strike           153.960  154.2819
-## 560 strike           148.970  149.2869
-## 565 strike           144.060  144.2919
-## 570 strike           138.985  139.2970
-## 575 strike           133.850  134.3020
-## 580 strike           129.260  129.3072
-## 585 strike           124.035  124.3124
-## 590 strike           119.105  119.3176
-## 595 strike           114.060  114.3230
-## 600 strike           109.120  109.3285
-## 605 strike           104.280  104.3342
-## 610 strike            99.320   99.3402
-## 615 strike            93.985   94.3465
-## 620 strike            89.335   89.3533
-## 625 strike            84.170   84.3607
-## 630 strike            79.200   79.3690
-## 635 strike            74.460   74.3785
-## 640 strike            69.275   69.3895
-## 645 strike            64.315   64.4024
-## 650 strike            59.455   59.4179
-## 655 strike            54.515   54.4366
-## 660 strike            49.625   49.4598
-## 665 strike            44.900   44.4902
-## 670 strike            39.915   39.5335
-## 675 strike            35.475   34.6018
-## 680 strike            31.000   29.7190
-## 685 strike            26.570   24.9281
-## 690 strike            22.100   20.2989
-## 692 strike            20.550   18.5140
-## 693 strike            19.865   17.6397
-## 694 strike            19.080   16.7791
-## 695 strike            18.200   15.9334
-## 696 strike            17.500   15.1041
-## 697 strike            16.650   14.2927
-## 698 strike            15.820   13.5007
-## 699 strike            15.155   12.7297
-## 700 strike            14.505   11.9814
-## 701 strike            13.800   11.2572
-## 702 strike            13.040   10.5587
-## 703 strike            12.340    9.8879
-## 704 strike            11.695    9.2472
-## 705 strike            11.070    8.6386
-## 706 strike            10.365    8.0624
-## 707 strike             9.735    7.5178
-## 708 strike             9.170    7.0000</code></pre>
+## 50 strike            653.735  652.4602
+## 60 strike            643.315  642.5021
+## 75 strike            628.340  627.5651
+## 95 strike            608.225  607.6490
+## 100 strike           636.195  602.6700
+## 110 strike           593.215  592.7120
+## 120 strike           633.265  582.7540
+## 145 strike           619.165  557.8589
+## 150 strike           553.285  552.8799
+## 155 strike           507.050  547.9009
+## 160 strike           604.260  542.9219
+## 165 strike           596.425  537.9429
+## 170 strike           566.530  532.9638
+## 180 strike           574.040  523.0058
+## 185 strike           579.570  518.0268
+## 195 strike           533.445  508.0688
+## 200 strike           503.090  503.0898
+## 205 strike           462.860  498.1108
+## 210 strike           560.290  493.1317
+## 215 strike           488.625  488.1527
+## 220 strike           475.625  483.1737
+## 235 strike           501.850  468.2367
+## 240 strike           438.590  463.2577
+## 255 strike           448.250  448.3206
+## 260 strike           402.655  443.3416
+## 265 strike           432.565  438.3626
+## 275 strike           428.690  428.4046
+## 280 strike           423.435  423.4256
+## 285 strike           457.915  418.4465
+## 290 strike           476.175  413.4675
+## 295 strike           471.255  408.4885
+## 300 strike           403.665  403.5095
+## 305 strike           398.485  398.5305
+## 310 strike           456.495  393.5515
+## 315 strike           422.360  388.5725
+## 320 strike           446.665  383.5934
+## 325 strike           378.240  378.6144
+## 330 strike           373.500  373.6354
+## 335 strike           431.920  368.6564
+## 340 strike           363.270  363.6774
+## 350 strike           353.310  353.7194
+## 355 strike           382.665  348.7404
+## 360 strike           343.480  343.7613
+## 365 strike           338.480  338.7823
+## 370 strike           333.430  333.8033
+## 375 strike           328.620  328.8243
+## 380 strike           323.550  323.8453
+## 390 strike           348.050  313.8873
+## 395 strike           308.525  308.9082
+## 400 strike           303.180  303.9292
+## 410 strike           293.305  293.9712
+## 415 strike           288.300  288.9922
+## 420 strike           283.480  284.0132
+## 425 strike           278.205  279.0342
+## 435 strike           268.315  269.0761
+## 440 strike           263.485  264.0971
+## 450 strike           253.770  254.1391
+## 455 strike           248.820  249.1601
+## 460 strike           243.830  244.1811
+## 465 strike           238.765  239.2021
+## 470 strike           233.540  234.2231
+## 475 strike           228.590  229.2440
+## 480 strike           223.615  224.2650
+## 485 strike           218.725  219.2860
+## 490 strike           213.895  214.3070
+## 495 strike           208.360  209.3280
+## 500 strike           203.380  204.3490
+## 505 strike           198.530  199.3700
+## 510 strike           193.740  194.3911
+## 515 strike           188.870  189.4121
+## 520 strike           184.215  184.4333
+## 525 strike           179.160  179.4545
+## 530 strike           173.835  174.4758
+## 535 strike           169.070  169.4971
+## 540 strike           164.115  164.5186
+## 545 strike           159.195  159.5401
+## 550 strike           154.595  154.5618
+## 555 strike           149.125  149.5837
+## 560 strike           144.290  144.6059
+## 565 strike           139.725  139.6284
+## 570 strike           134.790  134.6514
+## 575 strike           129.880  129.6750
+## 580 strike           124.765  124.6995
+## 585 strike           120.060  119.7249
+## 590 strike           115.095  114.7518
+## 595 strike           110.025  109.7807
+## 600 strike           105.345  104.8120
+## 605 strike           100.595   99.8468
+## 610 strike            95.560   94.8859
+## 615 strike            91.355   89.9308
+## 620 strike            86.680   84.9833
+## 625 strike            82.175   80.0461
+## 630 strike            77.345   75.1230
+## 635 strike            72.805   70.2192
+## 640 strike            68.140   65.3422
+## 645 strike            63.220   60.5023
+## 650 strike            58.360   55.7136
+## 655 strike            54.365   50.9940
+## 660 strike            49.635   46.3651
+## 665 strike            45.210   41.8516
+## 670 strike            41.220   37.4812
+## 675 strike            37.035   33.2845
+## 680 strike            33.110   29.2980
+## 685 strike            29.370   25.5610
+## 690 strike            25.710   22.1026
+## 695 strike            22.220   18.9458
+## 700 strike            19.020   16.1126</code></pre>
 </div>
 <div id="otm-calls" class="section level3">
 <h3>OTM Calls</h3>
 <pre class="r"><code>show_comp(res$otm_calls, &quot;OTM Call&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Call MAPE: 0.232506018798&quot;</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 1.63644599517601&quot;</code></pre>
 <pre><code>##            SPY Market Prices NNS Model
-## 709 strike             8.655    6.7242
-## 710 strike             8.085    6.2624
-## 711 strike             7.540    5.8129
-## 712 strike             7.010    5.3742
-## 713 strike             6.450    4.9487
-## 714 strike             5.995    4.5387
-## 715 strike             5.565    4.1455
-## 716 strike             5.060    3.7714
-## 717 strike             4.640    3.4190
-## 718 strike             4.275    3.0901
-## 719 strike             3.890    2.7853
-## 720 strike             3.505    2.5044
-## 721 strike             3.145    2.2466
-## 722 strike             2.850    2.0110
-## 723 strike             2.580    1.7962
-## 724 strike             2.290    1.6010
-## 725 strike             2.060    1.4241
-## 726 strike             1.785    1.2644
-## 727 strike             1.570    1.1207
-## 728 strike             1.400    0.9921
-## 729 strike             1.210    0.8773
-## 730 strike             1.090    0.7753
-## 731 strike             0.920    0.6851
-## 732 strike             0.805    0.6054
-## 733 strike             0.700    0.5352
-## 734 strike             0.600    0.4736
-## 735 strike             0.500    0.4195
-## 736 strike             0.430    0.3722
-## 737 strike             0.380    0.3307
-## 738 strike             0.315    0.2944
-## 739 strike             0.280    0.2627
-## 740 strike             0.235    0.2349
-## 741 strike             0.205    0.2106
-## 742 strike             0.175    0.1891
-## 743 strike             0.145    0.1703
-## 744 strike             0.125    0.1537
-## 745 strike             0.115    0.1389
-## 746 strike             0.105    0.1259
-## 747 strike             0.095    0.1143
-## 748 strike             0.085    0.1040
-## 749 strike             0.075    0.0948
-## 750 strike             0.065    0.0865
-## 751 strike             0.060    0.0791
-## 752 strike             0.055    0.0724
-## 753 strike             0.055    0.0663
-## 754 strike             0.045    0.0608
-## 755 strike             0.045    0.0558
-## 756 strike             0.045    0.0513
-## 757 strike             0.045    0.0472
-## 758 strike             0.035    0.0434
-## 759 strike             0.035    0.0400
-## 760 strike             0.035    0.0368
-## 761 strike             0.035    0.0339
-## 762 strike             0.035    0.0313
-## 763 strike             0.025    0.0289
-## 764 strike             0.025    0.0266
-## 765 strike             0.025    0.0246
-## 766 strike             0.025    0.0227
-## 767 strike             0.025    0.0210
-## 768 strike             0.025    0.0194
-## 769 strike             0.025    0.0179
-## 770 strike             0.025    0.0166
-## 771 strike             0.025    0.0154
-## 772 strike             0.025    0.0143
-## 773 strike             0.025    0.0132
-## 774 strike             0.025    0.0123
-## 775 strike             0.025    0.0114
-## 776 strike             0.025    0.0106</code></pre>
+## 705 strike            15.885   13.5649
+## 710 strike            13.105   11.3613
+## 715 strike            10.510    9.3403
+## 720 strike             8.295    7.5615
+## 725 strike             6.310    6.0711
+## 730 strike             4.730    4.8319
+## 735 strike             3.420    3.8104
+## 740 strike             2.410    2.9817
+## 745 strike             1.635    2.3223
+## 750 strike             1.080    1.8069
+## 755 strike             0.705    1.4096
+## 760 strike             0.470    1.1060
+## 765 strike             0.310    0.8748
+## 770 strike             0.205    0.6984
+## 775 strike             0.145    0.5628
+## 780 strike             0.115    0.4578
+## 785 strike             0.090    0.3758
+## 790 strike             0.075    0.3112
+## 795 strike             0.060    0.2598
+## 800 strike             0.055    0.2184
+## 805 strike             0.040    0.1846
+## 810 strike             0.035    0.1568
+## 815 strike             0.035    0.1336
+## 820 strike             0.030    0.1142
+## 825 strike             0.030    0.0979
+## 830 strike             0.020    0.0841
+## 835 strike             0.025    0.0724
+## 840 strike             0.020    0.0624
+## 845 strike             0.020    0.0540
+## 850 strike             0.015    0.0468
+## 855 strike             0.020    0.0406
+## 860 strike             0.020    0.0354
+## 865 strike             0.015    0.0308
+## 870 strike             0.015    0.0268
+## 875 strike             0.015    0.0234</code></pre>
 </div>
 <div id="itm-puts" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## [1] &quot;Last price: 708.885&quot;
-## [1] &quot;ITM Put MAPE: 0.0829667721282115&quot;</code></pre>
+<pre><code>## [1] &quot;Last price: 702.93&quot;
+## [1] &quot;ITM Put MAPE: 0.0649427855243152&quot;</code></pre>
 <pre><code>##            SPY Market Prices NNS Model
-## 709 strike             9.990    6.3042
-## 710 strike            10.415    6.8472
-## 711 strike            10.840    7.3978
-## 712 strike            11.320    7.9585
-## 713 strike            11.875    8.5332
-## 714 strike            12.450    9.1251
-## 715 strike            13.050    9.7372
-## 716 strike            13.600   10.3713
-## 717 strike            14.245   11.0289
-## 718 strike            14.755   11.7100
-## 719 strike            15.480   12.4138
-## 720 strike            16.160   13.1388
-## 721 strike            17.025   13.8836
-## 722 strike            17.495   14.6472
-## 723 strike            18.275   15.4287
-## 724 strike            18.975   16.2273
-## 725 strike            19.850   17.0425
-## 726 strike            20.595   17.8739
-## 727 strike            21.315   18.7207
-## 728 strike            22.100   19.5824
-## 729 strike            23.005   20.4581
-## 730 strike            23.995   21.3471
-## 731 strike            24.785   22.2482
-## 732 strike            25.740   23.1606
-## 733 strike            26.630   24.0833
-## 734 strike            28.005   25.0152
-## 735 strike            28.465   25.9554
-## 736 strike            29.245   26.9030
-## 737 strike            30.370   27.8572
-## 738 strike            31.290   28.8171
-## 739 strike            32.230   29.7821
-## 740 strike            33.025   30.7514
-## 741 strike            34.150   31.7246
-## 742 strike            34.920   32.7010
-## 743 strike            36.060   33.6804
-## 744 strike            37.025   34.6621
-## 745 strike            38.075   35.6460
-## 746 strike            39.065   36.6318
-## 747 strike            40.115   37.6191
-## 748 strike            41.030   38.6079
-## 749 strike            41.845   39.5978
-## 750 strike            43.245   40.5888
-## 751 strike            43.985   41.5806
-## 752 strike            44.860   42.5733
-## 753 strike            46.125   43.5667
-## 754 strike            46.815   44.5607
-## 755 strike            48.145   45.5552
-## 756 strike            48.940   46.5503
-## 757 strike            49.805   47.5457
-## 758 strike            50.925   48.5415
-## 759 strike            52.100   49.5377
-## 760 strike            52.270   50.5342
-## 761 strike            53.985   51.5310
-## 762 strike            55.120   52.5280
-## 763 strike            56.125   53.5252
-## 764 strike            56.750   54.5226
-## 765 strike            57.880   55.5201
-## 766 strike            58.880   56.5178
-## 767 strike            60.175   57.5157
-## 768 strike            60.980   58.5136
-## 769 strike            61.965   59.5117
-## 770 strike            62.955   60.5098
-## 771 strike            63.790   61.5081
-## 772 strike            64.785   62.5064
-## 773 strike            65.890   63.5048
-## 774 strike            66.995   64.5032
-## 775 strike            67.955   65.5017
-## 776 strike            69.020   66.5002
-## 777 strike            70.055   67.4988
-## 778 strike            70.910   68.4974
-## 779 strike            72.060   69.4961
-## 780 strike            72.960   70.4948
-## 781 strike            74.285   71.4935
-## 782 strike            75.310   72.4922
-## 783 strike            75.940   73.4910
-## 784 strike            76.985   74.4898
-## 785 strike            78.005   75.4885
-## 786 strike            78.905   76.4874
-## 787 strike            80.285   77.4862
-## 788 strike            81.300   78.4850
-## 790 strike            82.980   80.4827
-## 791 strike            84.265   81.4816
-## 792 strike            84.515   82.4805
-## 793 strike            86.035   83.4793
-## 795 strike            88.065   85.4771
-## 798 strike            90.905   88.4739
-## 799 strike            91.990   89.4728
-## 800 strike            92.880   90.4717
-## 802 strike            94.955   92.4696
-## 810 strike           102.955  100.4612
-## 820 strike           112.855  110.4509
-## 850 strike           142.965  140.4206
-## 880 strike           172.930  170.3904
-## 925 strike           217.885  215.3450
-## 930 strike           222.550  220.3400
-## 995 strike           287.510  285.2744</code></pre>
+## 705 strike            17.090   13.3020
+## 710 strike            19.380   16.0359
+## 715 strike            21.870   18.9574
+## 720 strike            24.640   22.1269
+## 725 strike            27.825   25.5862
+## 730 strike            31.755   29.3146
+## 735 strike            34.790   33.2737
+## 740 strike            39.875   37.4314
+## 745 strike            43.980   41.7597
+## 750 strike            48.710   46.2309
+## 755 strike            53.920   50.8192
+## 760 strike            58.250   55.5019
+## 765 strike            63.450   60.2585
+## 770 strike            68.550   65.0717
+## 775 strike            73.610   69.9272
+## 780 strike            78.255   74.8137
+## 785 strike            83.420   79.7232
+## 790 strike            88.280   84.6491
+## 795 strike            93.450   89.5869
+## 800 strike            98.190   94.5336
+## 805 strike           103.415   99.4869
+## 810 strike           108.190  104.4453
+## 820 strike           118.735  114.3734
+## 825 strike           123.130  119.3416
+## 850 strike           148.175  144.2058</code></pre>
 </div>
 <div id="otm-puts" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Put MAPE: 0.72775744351694&quot;</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.800179697033587&quot;</code></pre>
 <pre><code>##            SPY Market Prices NNS Model
-## 640 strike             0.465    0.0130
-## 645 strike             0.550    0.0185
-## 650 strike             0.655    0.0262
-## 655 strike             0.780    0.0370
-## 660 strike             0.945    0.0520
-## 665 strike             1.185    0.0733
-## 670 strike             1.475    0.1061
-## 675 strike             1.880    0.1618
-## 680 strike             2.390    0.2640
-## 685 strike             3.065    0.4600
-## 688 strike             3.620    0.6545
-## 689 strike             3.755    0.7371
-## 690 strike             3.940    0.8302
-## 691 strike             4.145    0.9349
-## 692 strike             4.355    1.0523
-## 693 strike             4.570    1.1835
-## 694 strike             4.810    1.3297
-## 695 strike             5.055    1.4920
-## 696 strike             5.310    1.6718
-## 697 strike             5.615    1.8704
-## 698 strike             5.875    2.0894
-## 699 strike             6.155    2.3302
-## 700 strike             6.560    2.5944
-## 701 strike             6.785    2.8837
-## 702 strike             7.175    3.1998
-## 703 strike             7.485    3.5442
-## 704 strike             7.885    3.9176
-## 705 strike             8.230    4.3195
-## 706 strike             8.600    4.7499
-## 707 strike             9.105    5.2116
-## 708 strike             9.490    5.7032</code></pre>
+## 570 strike             1.105    0.0100
+## 575 strike             1.205    0.0130
+## 580 strike             1.275    0.0168
+## 585 strike             1.375    0.0218
+## 590 strike             1.490    0.0284
+## 595 strike             1.600    0.0370
+## 600 strike             1.740    0.0485
+## 605 strike             1.880    0.0635
+## 610 strike             2.065    0.0833
+## 615 strike             2.275    0.1093
+## 620 strike             2.490    0.1435
+## 625 strike             2.735    0.1888
+## 630 strike             3.020    0.2494
+## 635 strike             3.385    0.3306
+## 640 strike             3.740    0.4406
+## 645 strike             4.125    0.5902
+## 650 strike             4.595    0.7938
+## 655 strike             5.130    1.0691
+## 660 strike             5.760    1.4369
+## 665 strike             6.510    1.9200
+## 670 strike             7.330    2.5422
+## 675 strike             8.220    3.3272
+## 680 strike             9.310    4.2993
+## 685 strike            10.685    5.4820
+## 690 strike            11.830    6.9027
+## 695 strike            13.330    8.6157
+## 700 strike            15.180   10.6935</code></pre>
 </div>
 </div>
 <div id="aapl" class="section level2">
@@ -3239,138 +3125,137 @@ res$snapshot_date</code></pre>
 <div id="itm-calls-1" class="section level3">
 <h3>ITM Calls</h3>
 <pre class="r"><code>show_comp(res$itm_calls, &quot;ITM Call&quot;, show_last = TRUE)</code></pre>
-<pre><code>## [1] &quot;Last price: 340&quot;
-## [1] &quot;ITM Call MAPE: 0.0118354547611989&quot;</code></pre>
-<pre><code>##              AAPL Market Prices NNS Model
-## 5 strike                335.325  334.9818
-## 25 strike               315.325  315.0019
-## 30 strike               310.350  310.0070
-## 35 strike               305.350  305.0120
-## 40 strike               300.350  300.0171
-## 45 strike               295.350  295.0221
-## 50 strike               290.350  290.0271
-## 60 strike               280.650  280.0372
-## 70 strike               270.300  270.0473
-## 90 strike               250.400  250.0675
-## 95 strike               245.575  245.0725
-## 100 strike              240.400  240.0776
-## 105 strike              235.400  235.0826
-## 110 strike              230.400  230.0877
-## 115 strike              225.425  225.0927
-## 120 strike              220.700  220.0977
-## 125 strike              215.425  215.1028
-## 130 strike              210.425  210.1078
-## 135 strike              205.425  205.1129
-## 140 strike              200.425  200.1179
-## 145 strike              195.425  195.1230
-## 150 strike              190.450  190.1280
-## 155 strike              185.625  185.1330
-## 160 strike              180.450  180.1381
-## 165 strike              175.450  175.1431
-## 170 strike              170.650  170.1482
-## 175 strike              165.450  165.1532
-## 180 strike              160.475  160.1582
-## 185 strike              155.375  155.1633
-## 190 strike              150.325  150.1683
-## 195 strike              145.700  145.1734
-## 200 strike              140.450  140.1784
-## 205 strike              135.675  135.1835
-## 210 strike              130.525  130.1885
-## 215 strike              125.500  125.1935
-## 220 strike              120.600  120.1986
-## 225 strike              115.500  115.2036
-## 230 strike              110.600  110.2087
-## 235 strike              105.775  105.2137
-## 240 strike              100.700  100.2188
-## 245 strike               95.575   95.2238
-## 250 strike               90.625   90.2289
-## 255 strike               85.500   85.2341
-## 260 strike               80.925   80.2395
-## 265 strike               75.650   75.2450
-## 270 strike               70.250   70.2509
-## 275 strike               65.675   65.2573
-## 280 strike               60.700   60.2645
-## 285 strike               55.650   55.2732
-## 290 strike               50.825   50.2840
-## 295 strike               45.900   45.2979
-## 300 strike               41.025   40.3160
-## 305 strike               36.000   35.3402
-## 310 strike               30.625   30.3767
-## 315 strike               25.950   25.4416
-## 320 strike               21.275   20.5760
-## 322.5 strike             19.225   18.1949
-## 325 strike               16.675   15.8710
-## 327.5 strike             14.525   13.6273
-## 330 strike               12.350   11.4929
-## 332.5 strike             10.400    9.5126
-## 335 strike                8.575    7.7542
-## 337.5 strike              6.825    6.2395</code></pre>
+<pre><code>## [1] &quot;Last price: 337&quot;
+## [1] &quot;ITM Call MAPE: 0.0264940894805338&quot;</code></pre>
+<pre><code>##            AAPL Market Prices NNS Model
+## 5 strike              329.075  331.9238
+## 15 strike             319.075  321.9658
+## 20 strike             314.225  316.9868
+## 25 strike             309.375  312.0077
+## 30 strike             304.250  307.0287
+## 35 strike             299.225  302.0497
+## 40 strike             294.025  297.0707
+## 45 strike             289.550  292.0917
+## 50 strike             284.150  287.1127
+## 60 strike             282.800  277.1546
+## 70 strike             264.600  267.1966
+## 80 strike             254.475  257.2386
+## 85 strike             249.775  252.2596
+## 90 strike             244.550  247.2806
+## 100 strike            234.950  237.3225
+## 105 strike            229.675  232.3435
+## 110 strike            224.575  227.3645
+## 115 strike            219.725  222.3855
+## 120 strike            214.825  217.4065
+## 125 strike            210.000  212.4275
+## 130 strike            204.525  207.4485
+## 135 strike            200.050  202.4694
+## 140 strike            194.950  197.4904
+## 145 strike            189.725  192.5114
+## 150 strike            185.350  187.5324
+## 155 strike            179.950  182.5534
+## 160 strike            175.075  177.5744
+## 165 strike            169.850  172.5954
+## 170 strike            165.300  167.6164
+## 175 strike            160.250  162.6373
+## 180 strike            154.875  157.6583
+## 185 strike            150.250  152.6793
+## 190 strike            144.975  147.7003
+## 195 strike            140.425  142.7214
+## 200 strike            134.750  137.7426
+## 205 strike            129.825  132.7638
+## 210 strike            125.100  127.7851
+## 215 strike            120.175  122.8066
+## 220 strike            115.100  117.8283
+## 225 strike            110.175  112.8504
+## 230 strike            105.300  107.8730
+## 235 strike            100.425  102.8962
+## 240 strike             95.350   97.9205
+## 245 strike             90.625   92.9460
+## 250 strike             85.125   87.9735
+## 255 strike             80.025   83.0037
+## 260 strike             75.550   78.0375
+## 265 strike             71.150   73.0766
+## 270 strike             66.100   68.1228
+## 275 strike             61.075   63.1790
+## 280 strike             55.950   58.2496
+## 285 strike             51.325   53.3412
+## 290 strike             45.950   48.4643
+## 295 strike             41.175   43.6349
+## 300 strike             36.700   38.8774
+## 305 strike             32.150   34.2257
+## 310 strike             28.500   29.7203
+## 315 strike             24.225   25.4078
+## 320 strike             20.300   21.3487
+## 325 strike             16.650   17.6319
+## 330 strike             12.925   14.3460
+## 335 strike             10.000   11.5442</code></pre>
 </div>
 <div id="otm-calls-1" class="section level3">
 <h3>OTM Calls</h3>
 <pre class="r"><code>show_comp(res$otm_calls, &quot;OTM Call&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Call MAPE: 0.498216852774323&quot;</code></pre>
-<pre><code>##              AAPL Market Prices NNS Model
-## 340 strike                5.325    4.9227
-## 342.5 strike              4.025    3.8431
-## 345 strike                2.860    2.9166
-## 347.5 strike              2.075    2.1594
-## 350 strike                1.395    1.5627
-## 352.5 strike              0.910    1.1022
-## 355 strike                0.580    0.7665
-## 357.5 strike              0.360    0.5323
-## 360 strike                0.225    0.3708
-## 362.5 strike              0.140    0.2595
-## 365 strike                0.095    0.1828
-## 367.5 strike              0.065    0.1300
-## 370 strike                0.045    0.0935
-## 372.5 strike              0.030    0.0681
-## 375 strike                0.025    0.0500
-## 380 strike                0.020    0.0274
-## 385 strike                0.015    0.0152</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 2.32286568809422&quot;</code></pre>
+<pre><code>##            AAPL Market Prices NNS Model
+## 340 strike              7.450    9.4273
+## 345 strike              5.350    7.4703
+## 350 strike              3.725    5.7760
+## 355 strike              2.385    4.3854
+## 360 strike              1.500    3.2855
+## 365 strike              0.950    2.4429
+## 370 strike              0.585    1.8089
+## 375 strike              0.375    1.3347
+## 380 strike              0.245    0.9842
+## 385 strike              0.165    0.7301
+## 390 strike              0.110    0.5484
+## 395 strike              0.090    0.4186
+## 400 strike              0.065    0.3252
+## 410 strike              0.045    0.2073
+## 420 strike              0.030    0.1407
+## 430 strike              0.030    0.0997</code></pre>
 </div>
 <div id="itm-puts-1" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## [1] &quot;Last price: 340&quot;
-## [1] &quot;ITM Put MAPE: 0.00973084440858776&quot;</code></pre>
-<pre><code>##              AAPL Market Prices NNS Model
-## 342.5 strike              6.025    5.9981
-## 345 strike                7.700    7.5868
-## 347.5 strike              9.250    9.3384
-## 350 strike               10.925   11.2437
-## 352.5 strike             12.950   13.2835
-## 355 strike               15.450   15.4405
-## 357.5 strike             18.000   17.6927
-## 360 strike               19.875   20.0190
-## 362.5 strike             21.900   22.3999
-## 365 strike               24.750   24.8195
-## 367.5 strike             27.150   27.2653
-## 370 strike               29.875   29.7283
-## 375 strike               34.650   34.6842
-## 380 strike               39.700   39.6603
-## 415 strike               74.650   74.6049</code></pre>
+<pre><code>## [1] &quot;Last price: 337&quot;
+## [1] &quot;ITM Put MAPE: 0.0739714191104423&quot;</code></pre>
+<pre><code>##            AAPL Market Prices NNS Model
+## 340 strike             12.600   11.0451
+## 345 strike             15.450   14.0592
+## 350 strike             18.425   17.3988
+## 355 strike             23.200   21.0553
+## 360 strike             27.200   24.9719
+## 365 strike             30.675   29.1075
+## 370 strike             35.700   33.4328
+## 375 strike             40.875   37.9157
+## 380 strike             46.025   42.5260
+## 385 strike             51.025   47.2363
+## 390 strike             56.175   52.0232
+## 400 strike             66.125   61.7494
+## 450 strike            116.000  111.2687</code></pre>
 </div>
 <div id="otm-puts-1" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Put MAPE: 0.496156084333491&quot;</code></pre>
-<pre><code>##              AAPL Market Prices NNS Model
-## 290 strike                0.115    0.0144
-## 295 strike                0.155    0.0231
-## 300 strike                0.185    0.0361
-## 305 strike                0.245    0.0564
-## 310 strike                0.330    0.0911
-## 315 strike                0.465    0.1609
-## 320 strike                0.720    0.3171
-## 322.5 strike              0.910    0.4570
-## 325 strike                1.205    0.6590
-## 327.5 strike              1.540    0.9399
-## 330 strike                1.870    1.3210
-## 332.5 strike              2.395    1.8392
-## 335 strike                3.100    2.5467
-## 337.5 strike              3.900    3.4629
-## 340 strike                4.850    4.6190</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.640822217972694&quot;</code></pre>
+<pre><code>##            AAPL Market Prices NNS Model
+## 250 strike              0.145    0.0105
+## 255 strike              0.175    0.0161
+## 260 strike              0.265    0.0246
+## 265 strike              0.315    0.0375
+## 270 strike              0.415    0.0567
+## 275 strike              0.490    0.0852
+## 280 strike              0.645    0.1278
+## 285 strike              0.825    0.1914
+## 290 strike              1.075    0.2872
+## 295 strike              1.315    0.4321
+## 300 strike              1.840    0.6510
+## 305 strike              2.330    0.9790
+## 310 strike              2.975    1.4599
+## 315 strike              3.825    2.1472
+## 320 strike              5.025    3.1105
+## 325 strike              6.375    4.4394
+## 330 strike              7.975    6.2216
+## 335 strike             10.200    8.4755</code></pre>
 </div>
 </div>
 <div id="xom" class="section level2">
@@ -3378,70 +3263,74 @@ res$snapshot_date</code></pre>
 <pre class="r"><code>security = &quot;XOM&quot;</code></pre>
 <div id="itm-calls-2" class="section level3">
 <h3>ITM Calls</h3>
-<pre><code>## [1] &quot;Last price: 152.795&quot;
-## [1] &quot;ITM Call MAPE: 0.0331679471445227&quot;</code></pre>
-<pre><code>##              XOM Market Prices NNS Model
-## 70 strike               76.575   82.7733
-## 75 strike               90.900   77.7784
-## 80 strike               73.225   72.7834
-## 100 strike              53.250   52.8036
-## 105 strike              48.275   47.8086
-## 115 strike              38.300   37.8187
-## 120 strike              33.300   32.8240
-## 125 strike              27.850   27.8306
-## 130 strike              23.300   22.8408
-## 135 strike              18.425   17.8573
-## 140 strike              13.000   12.8922
-## 145 strike               8.175    8.0750
-## 148 strike               5.775    5.5063
-## 149 strike               4.900    4.7670
-## 150 strike               4.225    4.0902
-## 152.5 strike             2.795    2.5794</code></pre>
+<pre><code>## [1] &quot;Last price: 150.985&quot;
+## [1] &quot;ITM Call MAPE: 0.0262361484753777&quot;</code></pre>
+<pre><code>##            XOM Market Prices NNS Model
+## 50 strike            101.775  100.8101
+## 60 strike             91.825   90.8521
+## 70 strike             81.850   80.8941
+## 75 strike             76.900   75.9151
+## 80 strike             71.900   70.9360
+## 85 strike             66.925   65.9570
+## 90 strike             61.925   60.9780
+## 100 strike            51.900   51.0202
+## 105 strike            47.050   46.0419
+## 110 strike            42.075   41.0651
+## 115 strike            37.125   36.0922
+## 120 strike            32.125   31.1295
+## 125 strike            27.375   26.1932
+## 130 strike            22.325   21.3290
+## 135 strike            17.625   16.6546
+## 140 strike            13.150   12.3971
+## 145 strike             9.125    8.7788
+## 150 strike             5.850    5.7020</code></pre>
 </div>
 <div id="otm-calls-2" class="section level3">
 <h3>OTM Calls</h3>
-<pre><code>## [1] &quot;OTM Call MAPE: 0.410511452265867&quot;</code></pre>
-<pre><code>##              XOM Market Prices NNS Model
-## 155 strike               1.580    1.3579
-## 157.5 strike             0.835    0.6262
-## 160 strike               0.395    0.2655
-## 162.5 strike             0.195    0.1110
-## 165 strike               0.100    0.0494
-## 167.5 strike             0.060    0.0253
-## 170 strike               0.040    0.0144</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 0.119318989863194&quot;</code></pre>
+<pre><code>##            XOM Market Prices NNS Model
+## 155 strike             3.325    3.1795
+## 160 strike             1.730    1.6521
+## 165 strike             0.840    0.8511
+## 170 strike             0.400    0.4474
+## 175 strike             0.220    0.2460
+## 180 strike             0.130    0.1460
+## 185 strike             0.090    0.0942
+## 190 strike             0.070    0.0650
+## 195 strike             0.045    0.0465
+## 200 strike             0.080    0.0336</code></pre>
 </div>
 <div id="itm-puts-2" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
-<pre><code>## [1] &quot;Last price: 152.795&quot;
-## [1] &quot;ITM Put MAPE: 0.0178041901448059&quot;</code></pre>
-<pre><code>##              XOM Market Prices NNS Model
-## 155 strike               3.725    3.4773
-## 157.5 strike             5.450    5.2765
-## 160 strike               7.625    7.4381
-## 162.5 strike             9.925    9.7816
-## 165 strike              12.275   12.2074
-## 167.5 strike            14.900   14.6701
-## 170 strike              17.400   17.1494
-## 175 strike              22.375   22.1281
-## 180 strike              27.375   27.1177
-## 185 strike              31.800   32.1111
-## 200 strike              46.825   47.0955
-## 210 strike              56.800   57.0855</code></pre>
+<pre><code>## [1] &quot;Last price: 150.985&quot;
+## [1] &quot;ITM Put MAPE: 0.0171700361491883&quot;</code></pre>
+<pre><code>##            XOM Market Prices NNS Model
+## 155 strike             6.525    6.9906
+## 160 strike             9.925   10.3965
+## 165 strike            14.450   14.5242
+## 170 strike            19.000   19.1050
+## 175 strike            23.425   23.8924
+## 180 strike            28.650   28.7765
+## 185 strike            33.600   33.7074
+## 190 strike            38.150   38.6600
+## 200 strike            48.200   48.5900
+## 220 strike            68.075   68.4835
+## 230 strike            78.100   78.4375</code></pre>
 </div>
 <div id="otm-puts-2" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Put MAPE: 0.364670989844839&quot;</code></pre>
-<pre><code>##              XOM Market Prices NNS Model
-## 135 strike               0.050    0.0182
-## 140 strike               0.160    0.0471
-## 145 strike               0.475    0.2358
-## 147 strike               0.725    0.4746
-## 148 strike               0.940    0.6616
-## 149 strike               1.155    0.9058
-## 150 strike               1.435    1.2121
-## 152.5 strike             2.320    2.1819</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.384085139993093&quot;</code></pre>
+<pre><code>##            XOM Market Prices NNS Model
+## 115 strike             0.100    0.0121
+## 120 strike             0.135    0.0326
+## 125 strike             0.200    0.0832
+## 130 strike             0.345    0.2076
+## 135 strike             0.600    0.5081
+## 140 strike             1.185    1.2014
+## 145 strike             2.205    2.5458
+## 150 strike             3.925    4.4405</code></pre>
 </div>
 </div>
 <div id="tlt" class="section level2">
@@ -3450,79 +3339,80 @@ res$snapshot_date</code></pre>
 <div id="itm-calls-3" class="section level3">
 <h3>ITM Calls</h3>
 <pre><code>## [1] &quot;Last price: 82.945&quot;
-## [1] &quot;ITM Call MAPE: 0.344086414037449&quot;</code></pre>
-<pre><code>##             TLT Market Prices NNS Model
-## 68 strike              14.100   14.9295
-## 70 strike              12.100   12.9315
-## 71 strike              11.100   11.9325
-## 72 strike              10.100   10.9335
-## 73 strike               9.100    9.9345
-## 74 strike               8.075    8.9355
-## 75 strike               7.075    7.9366
-## 76 strike               6.100    6.9379
-## 76.5 strike             5.600    6.4387
-## 77 strike               5.075    5.9397
-## 77.5 strike             4.600    5.4409
-## 78 strike               4.100    4.9423
-## 78.5 strike             3.575    4.4440
-## 79 strike               3.100    3.9461
-## 79.5 strike             2.600    3.4491
-## 80 strike               2.130    2.9544
-## 80.5 strike             1.640    2.4652
-## 81 strike               1.220    1.9878
-## 81.5 strike             0.825    1.5340
-## 82 strike               0.525    1.1227
-## 82.5 strike             0.315    0.7607</code></pre>
+## [1] &quot;ITM Call MAPE: 0.112153659262845&quot;</code></pre>
+<pre><code>##           TLT Market Prices NNS Model
+## 50 strike            32.250   32.8043
+## 60 strike            22.300   22.8463
+## 65 strike            17.300   17.8672
+## 70 strike            12.050   12.8885
+## 72 strike            10.150   10.8977
+## 73 strike             9.300    9.9030
+## 74 strike             8.275    8.9090
+## 75 strike             7.050    7.9165
+## 76 strike             6.275    6.9269
+## 77 strike             5.225    5.9436
+## 78 strike             4.400    4.9738
+## 79 strike             3.400    4.0303
+## 80 strike             2.635    3.1324
+## 81 strike             1.880    2.3056
+## 82 strike             1.285    1.5778</code></pre>
 </div>
 <div id="otm-calls-3" class="section level3">
 <h3>OTM Calls</h3>
-<pre><code>## [1] &quot;OTM Call MAPE: 0.880214344214344&quot;</code></pre>
-<pre><code>##             TLT Market Prices NNS Model
-## 83 strike               0.185    0.4580
-## 83.5 strike             0.100    0.2536
-## 84 strike               0.055    0.1286
-## 84.5 strike             0.035    0.0585
-## 85 strike               0.025    0.0255
-## 85.5 strike             0.015    0.0114</code></pre>
+<pre><code>## [1] &quot;OTM Call MAPE: 0.389057564657565&quot;</code></pre>
+<pre><code>##           TLT Market Prices NNS Model
+## 83 strike             0.825    0.9784
+## 84 strike             0.500    0.5602
+## 85 strike             0.315    0.2992
+## 86 strike             0.195    0.1495
+## 87 strike             0.125    0.0709
+## 88 strike             0.090    0.0347
+## 89 strike             0.065    0.0185
+## 90 strike             0.045    0.0108</code></pre>
 </div>
 <div id="itm-puts-3" class="section level3">
 <h3>ITM Puts</h3>
 <pre class="r"><code>show_comp(res$itm_puts, &quot;ITM Put&quot;, show_last = TRUE)</code></pre>
 <pre><code>## [1] &quot;Last price: 82.945&quot;
-## [1] &quot;ITM Put MAPE: 0.195758499187022&quot;</code></pre>
-<pre><code>##             TLT Market Prices NNS Model
-## 83 strike               1.335    0.5135
-## 83.5 strike             1.775    0.8042
-## 84 strike               2.265    1.1806
-## 85 strike               3.225    2.0812
-## 86 strike               4.250    3.0597
-## 87 strike               5.200    4.0535
-## 88 strike               6.200    5.0509
-## 89 strike               7.225    6.0495
-## 90 strike               8.250    7.0484
-## 91 strike               9.250    8.0473
-## 92 strike              10.200    9.0463
-## 93 strike              11.200   10.0453
-## 94 strike              12.200   11.0443
-## 95 strike              13.200   12.0433
-## 96 strike              14.200   13.0423
-## 98 strike              16.200   15.0403
-## 99 strike              17.225   16.0393
-## 100 strike             18.200   17.0383
-## 101 strike             19.200   18.0373
-## 105 strike             23.200   22.0332</code></pre>
+## [1] &quot;ITM Put MAPE: 0.117833928734968&quot;</code></pre>
+<pre><code>##            TLT Market Prices NNS Model
+## 83 strike              1.495    1.0375
+## 84 strike              2.215    1.6034
+## 85 strike              3.175    2.3348
+## 86 strike              4.100    3.1810
+## 87 strike              4.950    4.1033
+## 88 strike              6.125    5.0679
+## 89 strike              7.025    6.0505
+## 90 strike              8.175    7.0398
+## 91 strike              9.250    8.0318
+## 92 strike             10.525    9.0250
+## 93 strike             11.000   10.0189
+## 94 strike             12.050   11.0134
+## 95 strike             13.575   12.0083
+## 96 strike             14.125   13.0035
+## 97 strike             15.000   13.9990
+## 98 strike             16.050   14.9945
+## 99 strike             17.050   15.9902
+## 100 strike            18.450   16.9859
+## 103 strike            21.025   19.9733
+## 104 strike            21.725   20.9691
+## 105 strike            23.050   21.9649
+## 109 strike            25.525   25.9481
+## 110 strike            28.000   26.9439
+## 120 strike            38.100   36.9019</code></pre>
 </div>
 <div id="otm-puts-3" class="section level3">
 <h3>OTM Puts</h3>
 <pre class="r"><code>show_comp(res$otm_puts, &quot;OTM Put&quot;, nonzero_only = TRUE)</code></pre>
-<pre><code>## [1] &quot;OTM Put MAPE: 0.724266566714865&quot;</code></pre>
-<pre><code>##             TLT Market Prices NNS Model
-## 80 strike               0.045    0.0132
-## 80.5 strike             0.095    0.0228
-## 81 strike               0.190    0.0443
-## 81.5 strike             0.355    0.0906
-## 82 strike               0.605    0.1787
-## 82.5 strike             0.935    0.3154</code></pre>
+<pre><code>## [1] &quot;OTM Put MAPE: 0.437837569011957&quot;</code></pre>
+<pre><code>##           TLT Market Prices NNS Model
+## 76 strike             0.035    0.0117
+## 77 strike             0.055    0.0225
+## 78 strike             0.095    0.0454
+## 79 strike             0.150    0.0937
+## 80 strike             0.285    0.1917
+## 81 strike             0.520    0.3720
+## 82 strike             0.930    0.6521</code></pre>
 </div>
 </div>
 <div id="options-chain-retrieval-code-yahoo-finance" class="section level2">
